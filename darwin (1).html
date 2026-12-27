@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"> <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>DARWIN</title>
@@ -327,9 +327,12 @@ async function send() {
   const wait = addMessage({ role: 'assistant', text: 'Думаю…' });
   let reply;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+  const res = await fetch('https://never-bishop-need-likes.trycloudflare.com/api/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+  'Content-Type': 'application/json',
+  'X-Init-Data': (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp.initData : ''
+},
       body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 1000, system: systemPrompt(),
         messages: chat.msgs.filter((x, i, all) => !x.err && !all[i + 1]?.err).map(toApi) })
     });
